@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "selenium-mcp"
+version = "1.0.0"
+description = "MCP server for Selenium WebDriver browser automation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "selenium>=4.15.0",
+    "webdriver-manager>=4.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+selenium-mcp = "selenium_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["selenium_mcp"]
